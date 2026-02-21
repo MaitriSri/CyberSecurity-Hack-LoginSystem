@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>PassGuard — Password Strength Checker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;700;800&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+</head>
+<body>
+
+    <div class="glow-orb"></div>
+    <div class="glow-orb2"></div>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">
+            <div class="logo-icon">🔐</div>
+            <span class="logo-text">PassGuard</span>
+        </div>
+        <p class="tagline">Real-time Password Security Analysis</p>
+    </div>
+
+    <!-- Two-column layout -->
+    <div class="layout">
+
+        <!-- LEFT: Input panel -->
+        <div class="panel panel-left">
+            <div class="section-label">// Analyze Your Password</div>
+
+            <!-- Username -->
+            <div class="form-group">
+                <label for="username">Username</label>
+                <div class="input-wrap">
+                    <input type="text" id="username" placeholder="Enter username..." autocomplete="off"/>
+                </div>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-wrap">
+                    <input type="password" id="password" placeholder="Enter password to analyze..." autocomplete="off"/>
+                    <button class="toggle-btn" id="toggleBtn" type="button" title="Toggle visibility">👁</button>
+                </div>
+            </div>
+
+            <!-- Strength meter -->
+            <div class="strength-meter" id="strengthMeter">
+                <div class="meter-header">
+                    <span class="strength-label" id="strengthLabel">—</span>
+                    <span class="strength-score" id="strengthScore"></span>
+                </div>
+                <div class="meter-bar-bg">
+                    <div class="meter-bar" id="meterBar"></div>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="section-label">// Register Account</div>
+            <button class="btn btn-primary" id="registerBtn" disabled>Create Account</button>
+
+            <div class="privacy-note">
+                <span class="privacy-dot"></span>
+                Passwords never stored in plaintext · SHA-256 hashed
+            </div>
+        </div>
+
+        <!-- RIGHT: Analysis panel -->
+        <div class="panel panel-right" id="rightPanel">
+
+            <!-- Empty state -->
+            <div class="empty-state" id="emptyState">
+                <div class="empty-icon">🔍</div>
+                <p class="empty-text">Start typing a password to see your security analysis</p>
+            </div>
+
+            <!-- Shield indicator -->
+            <div class="shield-indicator" id="shieldIndicator">
+                <span class="shield-icon" id="shieldIcon">🛡️</span>
+                <span class="shield-label" id="shieldLabel"></span>
+            </div>
+
+            <!-- Crack time -->
+            <div class="crack-time-box" id="crackBox">
+                <div class="crack-time-label">⏱ Estimated Crack Time</div>
+                <div class="crack-time-value" id="crackTime">—</div>
+                <div class="crack-time-sub">at 10 billion guesses per second (GPU cluster)</div>
+            </div>
+
+            <!-- Requirement checks -->
+            <div class="checks-section" id="checksSection">
+                <div class="section-label">// Requirements</div>
+                <div class="checks-grid" id="checksGrid">
+                    <div class="check-item" id="check-length">
+                        <div class="check-dot"></div><span>8+ characters</span>
+                    </div>
+                    <div class="check-item" id="check-lowercase">
+                        <div class="check-dot"></div><span>Lowercase</span>
+                    </div>
+                    <div class="check-item" id="check-uppercase">
+                        <div class="check-dot"></div><span>Uppercase</span>
+                    </div>
+                    <div class="check-item" id="check-digit">
+                        <div class="check-dot"></div><span>Number</span>
+                    </div>
+                    <div class="check-item" id="check-special">
+                        <div class="check-dot"></div><span>Special char</span>
+                    </div>
+                    <div class="check-item" id="check-no_consecutive">
+                        <div class="check-dot"></div><span>No repeats</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Suggestions -->
+            <div class="suggestions" id="suggestionsBox">
+                <div class="section-label">// Improvement Tips</div>
+                <div id="suggestionsList"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
